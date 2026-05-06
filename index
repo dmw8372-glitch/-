@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💩 똥 키우기</title>
+<title>🤖 클로드펫 키우기</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&display=swap');
   :root {
@@ -35,6 +35,29 @@
   .ddong-wrapper:active{transform:scale(.92);}
   .ddong-svg{filter:drop-shadow(0 0 16px #ff8c0066);transition:filter .3s;}
   .ddong-wrapper:hover .ddong-svg{filter:drop-shadow(0 0 28px #ffd70099);}
+  .claude-pet{
+    --skin:#c97f5f;--line:#0e0e12;--eye:#151524;--accent:#ffffff;
+    position:relative;width:140px;height:140px;image-rendering:pixelated;
+    filter:drop-shadow(0 0 16px #ff8c0066);
+  }
+  .claude-pet .px{position:absolute;width:14px;height:14px;background:var(--skin);}
+  .claude-pet .line{background:var(--line);}
+  .claude-pet .eye{background:var(--eye);}
+  .claude-pet .accent{background:var(--accent);}
+  .claude-pet .shadow{
+    position:absolute;left:16px;bottom:6px;width:108px;height:20px;border-radius:50%;
+    background:#00000066;filter:blur(2px);
+  }
+  .claude-pet.idle{animation:petBob 1.8s ease-in-out infinite;}
+  .claude-pet.walk{animation:petWalk .6s steps(2,end) infinite;}
+  .claude-pet.sleep{animation:petSleep 2s ease-in-out infinite;}
+  .claude-pet.love{animation:petBob 1.2s ease-in-out infinite;}
+  .claude-pet .heart{position:absolute;left:100px;top:20px;color:#ff6b8a;font-size:16px;animation:heartFloat 1.4s ease-in-out infinite;}
+  .claude-pet .zzz{position:absolute;left:96px;top:14px;color:#c084fc;font-size:14px;animation:heartFloat 1.5s ease-in-out infinite;}
+  @keyframes petBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes petWalk{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+  @keyframes petSleep{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(2px) scaleY(.97)}}
+  @keyframes heartFloat{0%,100%{opacity:.4;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
   .level-badge{background:linear-gradient(135deg,var(--brown1),var(--brown2));border:2px solid var(--gold);border-radius:20px;padding:4px 16px;font-family:'Black Han Sans',sans-serif;font-size:.95rem;color:var(--gold);}
   .xp-bar-bg{width:100%;height:14px;background:#111;border-radius:99px;border:1px solid var(--brown1);overflow:hidden;}
   .xp-bar-fill{height:100%;background:linear-gradient(90deg,var(--brown2),var(--gold));border-radius:99px;transition:width .3s ease;}
@@ -213,13 +236,13 @@
 </head>
 <body>
 
-<h1>💩 똥 키우기</h1>
-<p class="subtitle">클릭해서 똥을 키워라!</p>
+<h1>🤖 클로드펫 키우기</h1>
+<p class="subtitle">클릭해서 클로드펫을 키워라!</p>
 <div class="credits">제작자: 박정민<br>개발자: 도헌</div>
 <div id="save-ind" style="font-size:.75rem;color:#4caf50;opacity:0;transition:opacity .4s;margin-bottom:6px;font-family:'Jua',sans-serif;">💾 저장됨</div>
 
 <div class="main-tabs">
-  <button class="main-tab active" id="tab-main" onclick="switchMainTab('main')">💩 키우기</button>
+  <button class="main-tab active" id="tab-main" onclick="switchMainTab('main')">🤖 키우기</button>
   <button class="main-tab" id="tab-battle" onclick="switchMainTab('battle')">⚔️ 전투</button>
 </div>
 
@@ -235,29 +258,16 @@
       <div class="stat-value" id="click-power">1 💩</div>
     </div>
     <div class="ddong-area">
-      <div class="ddong-name" id="ddong-title">아기 똥</div>
+      <div class="ddong-name" id="ddong-title">아기 클로드</div>
       <div class="ddong-wrapper" id="ddong-btn" onclick="clickDdong(event)">
-        <svg class="ddong-svg" id="ddong-svg" width="140" height="140" viewBox="0 0 140 140">
-          <ellipse cx="70" cy="115" rx="42" ry="12" fill="#5a2d00" opacity="0.5"/>
-          <ellipse cx="70" cy="108" rx="38" ry="14" fill="#7B3F00"/>
-          <ellipse cx="70" cy="95" rx="32" ry="18" fill="#8B4513"/>
-          <ellipse cx="70" cy="78" rx="26" ry="20" fill="#A0522D"/>
-          <ellipse cx="70" cy="60" rx="20" ry="20" fill="#CD853F"/>
-          <path d="M70 40 Q80 20 70 10 Q60 20 70 40" fill="#DEB887"/>
-          <circle cx="70" cy="9" r="5" fill="#F5DEB3"/>
-          <ellipse cx="58" cy="68" rx="6" ry="10" fill="#ffffff22" transform="rotate(-20,58,68)"/>
-          <circle cx="62" cy="78" r="5" fill="#fff"/><circle cx="78" cy="78" r="5" fill="#fff"/>
-          <circle cx="63" cy="79" r="3" fill="#222"/><circle cx="79" cy="79" r="3" fill="#222"/>
-          <circle cx="64" cy="78" r="1" fill="#fff"/><circle cx="80" cy="78" r="1" fill="#fff"/>
-          <path d="M63 88 Q70 94 77 88" stroke="#5a2d00" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <circle cx="57" cy="86" r="5" fill="#ff9999" opacity="0.5"/>
-          <circle cx="83" cy="86" r="5" fill="#ff9999" opacity="0.5"/>
-        </svg>
+        <div class="claude-pet idle" id="ddong-svg">
+          <div class="shadow"></div>
+        </div>
       </div>
       <div class="level-badge" id="level-badge">Lv.1</div>
       <div class="xp-bar-bg"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
       <div class="xp-label" id="xp-label">0 / 20 XP</div>
-      <div class="ticker" id="ticker">클릭해서 똥을 키워봐!</div>
+      <div class="ticker" id="ticker">클릭해서 클로드펫을 키워봐!</div>
     </div>
   </div>
   <div class="right-panel">
@@ -314,7 +324,7 @@
 
     <div class="bf-hud">
       <div class="bf-hp-panel">
-        <div class="bf-char-label" id="bf-player-name">💩 내 똥</div>
+        <div class="bf-char-label" id="bf-player-name">🤖 내 클로드</div>
         <div class="bf-hpbar-bg"><div class="bf-hpbar-fill green" id="player-hp-bar" style="width:100%"></div></div>
         <div class="bf-hp-val" id="player-hp-label">-- / --</div>
       </div>
@@ -348,7 +358,7 @@
   </div>
 
   <div class="battle-log" id="battle-log">전투 준비! 아래에서 스테이지를 선택하세요.</div>
-  <button class="battle-attack-btn" id="battle-attack-btn" onclick="battleAttack(event)" disabled>💩 공격! (탭/클릭)</button>
+  <button class="battle-attack-btn" id="battle-attack-btn" onclick="battleAttack(event)" disabled>🤖 공격! (탭/클릭)</button>
 
   <div style="display:flex;gap:14px;flex-wrap:wrap">
     <div class="section-box" style="flex:1;min-width:220px">
@@ -429,14 +439,14 @@ const UPGRADES=[
 ];
 
 const EVOLUTIONS=[
-  {name:'아기 똥',  req:0,       icon:'💩',color:'#CD853F'},
-  {name:'꼬마 똥',  req:500,     icon:'💩',color:'#A0522D'},
-  {name:'청소년 똥',req:10000,   icon:'💩',color:'#8B4513'},
-  {name:'성인 똥',  req:500000,  icon:'💩',color:'#7B3F00'},
-  {name:'황금 똥',  req:1e7,     icon:'✨',color:'#FFD700'},
-  {name:'전설의 똥',req:5e8,     icon:'🔱',color:'#00cfff'},
-  {name:'우주 똥',  req:1e10,    icon:'🌌',color:'#9b59b6'},
-  {name:'신성한 똥',req:1e13,    icon:'👑',color:'#FF4500'},
+  {name:'아기 클로드',  req:0,       icon:'🤖',color:'#CD853F'},
+  {name:'꼬마 클로드',  req:500,     icon:'🤖',color:'#A0522D'},
+  {name:'청소년 클로드',req:10000,   icon:'🤖',color:'#8B4513'},
+  {name:'성인 클로드',  req:500000,  icon:'🤖',color:'#7B3F00'},
+  {name:'황금 클로드',  req:1e7,     icon:'✨',color:'#FFD700'},
+  {name:'전설의 클로드',req:5e8,     icon:'🔱',color:'#00cfff'},
+  {name:'우주 클로드',  req:1e10,    icon:'🌌',color:'#9b59b6'},
+  {name:'신성한 클로드',req:1e13,    icon:'👑',color:'#FF4500'},
 ];
 
 const GEM_TIERS=[
@@ -447,7 +457,7 @@ const GEM_TIERS=[
 ];
 const GEM_TIER_MAX=10;
 const XP_PER_LEVEL=lvl=>Math.floor(20*Math.pow(1.6,lvl-1));
-const TICKERS=['냄새가... 점점 강해진다!','대단한 똥이에요!','클릭할수록 더 커져요!','이 세계 최강의 똥을 목표로!','💩💩💩','방귀 한 번 뀌어볼까...?','오늘도 열심히 성장 중!','똥도 노력하면 위대해진다!','고고고!!'];
+const TICKERS=['클로드펫이 꼬물꼬물 움직여요!','대단한 클로드예요!','클릭할수록 더 진화해요!','최강의 클로드펫을 목표로!','🤖🤖🤖','오늘도 열심히 성장 중!','클로드도 노력하면 위대해진다!','고고고!!'];
 
 const GEM_ITEMS=[
   {id:'g_auto1',tab:'passive',icon:'💎',name:'황금 장',    desc:'자동생산 +100%',    cost:1,maxLevel:10,type:'autoMult', val:1.0},
@@ -532,7 +542,7 @@ function selectStage(idx){
   battle.enemyMaxHp=stage.hp;battle.enemyHp=stage.hp;
   document.getElementById('bf-stage-badge').textContent=stage.icon+' '+stage.name;
   document.getElementById('bf-enemy-name').textContent=stage.icon+' '+stage.name;
-  document.getElementById('bf-floor-label').textContent='⚔️ '+stage.name+' vs 💩 내 똥';
+  document.getElementById('bf-floor-label').textContent='⚔️ '+stage.name+' vs 🤖 내 클로드';
   document.getElementById('bf-enemy-svg').innerHTML=renderEnemySvg(stage.type);
   /* 🛠️ 스테이지 선택 시 내 똥 모양 업데이트 */
   document.getElementById('bf-player-svg').innerHTML=renderPlayerSvg();
@@ -568,7 +578,7 @@ function doPlayerAttack(e,isAuto){
   
   updateBattleHpBars();
   const stage=STAGES[battle.stageIdx];
-  document.getElementById('battle-log').textContent='💩 → '+stage.icon+' '+fmt(atk)+' 데미지!';
+  document.getElementById('battle-log').textContent='🤖 → '+stage.icon+' '+fmt(atk)+' 데미지!';
   if(battle.enemyHp<=0) winBattle();
 }
 
@@ -619,7 +629,7 @@ function doEnemyAttack(stage){
   const rect=pw.getBoundingClientRect();
   spawnDmgFloat(rect.left+rect.width/2,rect.top,stage.atk,'red');
   updateBattleHpBars();
-  document.getElementById('battle-log').textContent=stage.icon+' → 💩 '+fmt(stage.atk)+' 데미지!';
+  document.getElementById('battle-log').textContent=stage.icon+' → 🤖 '+fmt(stage.atk)+' 데미지!';
   if(battle.playerHp<=0) loseBattle();
 }
 
@@ -722,33 +732,33 @@ function buyBattleGem(id){
 
 // ── SVG 렌더 ──
 function renderPlayerSvg(){
-  /* 🛠️ 현재 진화 단계에 맞게 전투 내 똥 색상 변경 */
+  const isDivine=state.totalDdong>=1e13;
+  const isSleep=(state.level%8===0);
+  const mode=isDivine?'love':(isSleep?'sleep':'walk');
+  return renderClaudePet(mode, '88', true);
+}
+
+function renderClaudePet(mode='idle', size='140', compact=false){
   const currentEvo=getCurrentEvo();
-  let c1, c2, c3;
-  
-  if(state.totalDdong>=1e13){ // 신성한 똥
-    c1='#FFD700';c2='#FFF176';c3='#DAA520';
-  } else if(state.totalDdong>=1e7){ // 황금 똥 이상
-    c1='#FFD700';c2='#FFE066';c3='#B8860B';
-  } else { // 기본
-    c1=currentEvo.color;c2='#A0522D';c3='#8B4513';
-  }
-  
-  return `<svg width="88" height="88" viewBox="0 0 140 140">
-    <ellipse cx="70" cy="115" rx="42" ry="12" fill="#5a2d00" opacity="0.5"/>
-    <ellipse cx="70" cy="108" rx="38" ry="14" fill="${c3}"/>
-    <ellipse cx="70" cy="95" rx="32" ry="18" fill="${c3}"/>
-    <ellipse cx="70" cy="78" rx="26" ry="20" fill="${c2}"/>
-    <ellipse cx="70" cy="60" rx="20" ry="20" fill="${c1}"/>
-    <path d="M70 40 Q80 20 70 10 Q60 20 70 40" fill="${c1}"/>
-    <circle cx="70" cy="9" r="5" fill="#FFF9C4"/>
-    <circle cx="62" cy="78" r="5" fill="#fff"/><circle cx="78" cy="78" r="5" fill="#fff"/>
-    <circle cx="63" cy="79" r="3" fill="#222"/><circle cx="79" cy="79" r="3" fill="#222"/>
-    <circle cx="64" cy="78" r="1" fill="#fff"/><circle cx="80" cy="78" r="1" fill="#fff"/>
-    <path d="M63 88 Q70 94 77 88" stroke="#5a2d00" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <circle cx="57" cy="86" r="5" fill="#ff9999" opacity="0.5"/>
-    <circle cx="83" cy="86" r="5" fill="#ff9999" opacity="0.5"/>
-  </svg>`;
+  const skin=state.totalDdong>=1e13?'#f5f5f5':(state.totalDdong>=1e7?'#f1c27d':currentEvo.color);
+  const showHeart=mode==='love';
+  const showZzz=mode==='sleep';
+  const border=compact?'2px':'3px';
+  return `<div class="claude-pet ${mode}" style="width:${size}px;height:${size}px;--skin:${skin};">
+    <div class="shadow"></div>
+    <div class="px line" style="left:34px;top:54px;width:70px;height:42px;border:${border} solid var(--line);"></div>
+    <div class="px" style="left:38px;top:58px;width:62px;height:34px;"></div>
+    <div class="px" style="left:24px;top:68px;width:12px;height:16px;"></div>
+    <div class="px" style="left:104px;top:68px;width:12px;height:16px;"></div>
+    <div class="px line" style="left:48px;top:64px;width:8px;height:14px;"></div>
+    <div class="px line" style="left:84px;top:64px;width:8px;height:14px;"></div>
+    <div class="px line" style="left:48px;top:94px;width:8px;height:20px;"></div>
+    <div class="px line" style="left:80px;top:94px;width:8px;height:20px;"></div>
+    <div class="px eye" style="left:50px;top:66px;width:${mode==='sleep'?'10':'6'}px;height:${mode==='sleep'?'3':'10'}px;"></div>
+    <div class="px eye" style="left:84px;top:66px;width:${mode==='sleep'?'10':'6'}px;height:${mode==='sleep'?'3':'10'}px;"></div>
+    ${showHeart?'<div class="heart">❤</div>':''}
+    ${showZzz?'<div class="zzz">Zz</div>':''}
+  </div>`;
 }
 
 function renderEnemySvg(type){
@@ -1030,8 +1040,7 @@ function updateUI(){
     document.getElementById('ddong-title').style.color='#FFD700';
     if(!state.endingShown){state.endingShown=true;setTimeout(showEnding,800);}
   } else {
-    const svgEl=document.getElementById('ddong-svg');
-    if(svgEl)svgEl.style.filter='drop-shadow(0 0 18px '+evo.color+'88) hue-rotate('+getHue(state.totalDdong)+'deg)';
+    updateDdongSVG();
     document.getElementById('ddong-title').style.color='';
   }
   renderEvolutions();renderAutoList();renderGemShop();
@@ -1051,28 +1060,8 @@ function getCurrentEvo(){let best=EVOLUTIONS[0];for(const e of EVOLUTIONS)if(sta
 function getHue(t){if(t>=1e13)return 0;if(t>=1e10)return 280;if(t>=5e8)return 200;if(t>=1e7)return 40;return 0;}
 
 function updateDdongSVG(){
-  document.getElementById('ddong-btn').innerHTML=`<svg class="ddong-svg divine-glow" id="ddong-svg" width="140" height="155" viewBox="0 0 140 155">
-    <ellipse cx="70" cy="148" rx="44" ry="11" fill="#000" opacity="0.35"/>
-    <ellipse cx="70" cy="138" rx="40" ry="13" fill="#B8860B"/>
-    <ellipse cx="70" cy="124" rx="34" ry="17" fill="#DAA520"/>
-    <ellipse cx="70" cy="106" rx="28" ry="21" fill="#FFD700"/>
-    <ellipse cx="70" cy="87" rx="22" ry="21" fill="#FFE44D"/>
-    <ellipse cx="70" cy="68" rx="17" ry="19" fill="#FFF176"/>
-    <path d="M70 50 Q80 34 70 22 Q60 34 70 50" fill="#FFD700"/>
-    <circle cx="70" cy="20" r="6" fill="#FFF9C4"/>
-    <circle cx="62" cy="88" r="5" fill="#fff"/><circle cx="78" cy="88" r="5" fill="#fff"/>
-    <circle cx="63" cy="89" r="3" fill="#333"/><circle cx="79" cy="89" r="3" fill="#333"/>
-    <path d="M60 98 Q70 106 80 98" stroke="#B8860B" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <g transform="translate(38,2)">
-      <rect x="0" y="12" width="64" height="14" rx="3" fill="#DAA520"/>
-      <polygon points="4,12 12,0 20,12" fill="#FFD700"/>
-      <polygon points="22,12 32,1 42,12" fill="#FFD700"/>
-      <polygon points="44,12 52,0 60,12" fill="#FFD700"/>
-      <circle cx="12" cy="4" r="3" fill="#ff4444"/>
-      <circle cx="32" cy="3" r="3.5" fill="#44aaff"/>
-      <circle cx="52" cy="4" r="3" fill="#44ff88"/>
-    </g>
-  </svg>`;
+  const mode=state.totalDdong>=1e13?'love':(state.level%5===0?'sleep':'idle');
+  document.getElementById('ddong-btn').innerHTML=renderClaudePet(mode);
 }
 
 function renderUpgrades(){
